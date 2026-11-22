@@ -3,12 +3,7 @@ import { TanStackRouterDevtools } from "@tanstack/solid-router-devtools";
 
 import { Loading } from "solid-js";
 
-import styleCss from "../styles.css?url";
-
 export const Route = createRootRouteWithContext()({
-  head: () => ({
-    links: [{ rel: "stylesheet", href: styleCss }],
-  }),
   shellComponent: RootComponent,
 });
 

@@ -1,0 +1,13 @@
+query FetchProfileFull($username: String!) {
+  group(preferredUsername: $username) {
+    id
+    type
+    preferredUsername
+    name
+    summary
+    domain
+    url
+    avatar { name url }
+    banner { name url }
+  }
+}

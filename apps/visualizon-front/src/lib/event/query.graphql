@@ -1,0 +1,21 @@
+query FetchEventFull($uuid: UUID!) {
+  event(uuid: $uuid) {
+    id
+    uuid
+    title
+    description
+    beginsOn
+    endsOn
+    url
+    status
+    visibility
+    category
+    onlineAddress
+    phoneAddress
+    picture { name url }
+    physicalAddress { description street locality postalCode region country geom }
+    tags { title slug }
+    organizerActor { id preferredUsername name domain url }
+    attributedTo { id preferredUsername name domain url }
+  }
+}
