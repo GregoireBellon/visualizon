@@ -1,0 +1,33 @@
+{
+  "name": "visualizon",
+  "description": "",
+  "keywords": [
+    "Fediverse",
+    "Mobilizon"
+  ],
+  "license": "AGPL-3.0",
+  "author": "",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm run --filter=visualizon-front dev",
+    "fmt": "oxfmt",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "storybook": "pnpm --filter @libs/ui storybook",
+    "build-storybook": "pnpm --filter @libs/ui build-storybook"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.79.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.10.0",
+      "onFail": "download"
+    }
+  },
+  "intent": {
+    "skills": [
+      "*"
+    ]
+  }
+}

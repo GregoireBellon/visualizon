@@ -1,0 +1,16 @@
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+
+packages:
+  - apps/*
+  - libs/*
+
+patchedDependencies:
+  "@tanstack/start-server-core@1.169.45": patches/@tanstack__start-server-core@1.169.45.patch
+
+catalog:
+  "@solidjs/web": ^2.0.3
+  solid-js: ^2
+  tailwindcss: ^4.1.18
+  typescript: ^7
