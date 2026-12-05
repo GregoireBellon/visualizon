@@ -7,9 +7,9 @@ pnpm install
 pnpm dev
 ```
 
-After changing a query in `apps/visualizon-front/src/lib`, generate its types and
+After changing a query in `libs/mobilizon/src`, generate its types and
 Apollo documents from the `mobilizon.fr` schema:
 
 ```bash
-pnpm --filter visualizon-front codegen
+pnpm --filter @libs/mobilizon codegen
 ```

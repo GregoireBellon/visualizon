@@ -1,0 +1,216 @@
+.welcome-profile {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.welcome-profile__main {
+  --profile-padding: clamp(2rem, 6vw, 4.5rem);
+
+  max-width: calc(var(--profile-content-width, 69.5rem) + 2 * var(--profile-padding));
+  margin-inline: auto;
+  padding: var(--profile-padding);
+}
+
+.welcome-profile__handle {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.welcome-profile__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  min-width: 0;
+}
+
+.welcome-profile__identity-copy {
+  min-width: 0;
+}
+
+.welcome-profile__eyebrow {
+  margin-bottom: 0.35rem;
+  color: var(--link);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.welcome-profile__identity h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.035em;
+}
+
+.welcome-profile__handle {
+  margin-top: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.welcome-profile__avatar {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: clamp(3.75rem, 9vw, 5.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid var(--surface);
+  border-radius: var(--radius);
+  background: var(--celadon);
+  color: var(--celadon-foreground);
+  font: 700 1.25rem var(--font-display);
+}
+
+.welcome-profile__avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welcome-profile__avatar img[hidden] {
+  display: none;
+}
+
+.welcome-profile__banner {
+  width: 100%;
+  height: auto;
+  border-radius: calc(1.4 * var(--radius));
+  background: var(--muted);
+  object-fit: cover;
+  object-position: 62% center;
+}
+
+.welcome-profile__about {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.welcome-profile__about h2 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.welcome-profile__about p {
+  max-width: 60ch;
+}
+
+.welcome-profile__intro {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.welcome-profile--open-door {
+  display: grid;
+  grid-template-columns: minmax(0, 34rem);
+  gap: clamp(1.75rem, 5vw, 3.25rem);
+  align-items: center;
+}
+
+.welcome-profile--open-door .welcome-profile__identity {
+  display: grid;
+  gap: 1rem;
+}
+
+.welcome-profile__photo-mat {
+  padding: clamp(0.65rem, 2vw, 1.25rem);
+  border-radius: calc(1.8 * var(--radius));
+  background: color-mix(in srgb, var(--primary) 75%, var(--surface));
+}
+
+.welcome-profile__photo-mat .welcome-profile__banner {
+  aspect-ratio: 3 / 2;
+}
+
+.welcome-profile--calling-card {
+  --profile-content-width: 53rem;
+
+  display: grid;
+  gap: 1.25rem;
+}
+
+.welcome-profile__card {
+  display: grid;
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: calc(1.4 * var(--radius));
+  background: var(--surface);
+}
+
+.welcome-profile__monogram {
+  display: grid;
+  min-height: 9.5rem;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--lilac);
+  color: var(--lilac-foreground);
+}
+
+.welcome-profile__monogram svg {
+  width: min(100%, 10rem);
+}
+
+.welcome-profile__monogram ellipse {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.65;
+}
+
+.welcome-profile__monogram text {
+  fill: currentColor;
+  font: 800 9rem var(--font-display);
+}
+
+.welcome-profile__monogram circle {
+  fill: var(--primary);
+  stroke: currentColor;
+}
+
+.welcome-profile--calling-card > .welcome-profile__banner {
+  aspect-ratio: 4;
+  min-height: 7rem;
+  object-position: 62% 20%;
+}
+
+@media (max-width: 24rem) {
+  .welcome-profile__card {
+    padding: 1rem;
+  }
+
+  .welcome-profile--calling-card h1 {
+    font-size: clamp(1.75rem, 9.5vw, 2rem);
+  }
+
+  .welcome-profile__monogram {
+    min-height: 8.5rem;
+  }
+
+  .welcome-profile__monogram svg {
+    width: min(100%, 8.5rem);
+  }
+}
+
+@media (min-width: 44rem) {
+  .welcome-profile--open-door:has(.welcome-profile__photo-mat) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .welcome-profile__card {
+    grid-template-columns: minmax(0, 1fr) clamp(10rem, 28vw, 15rem);
+  }
+
+  .welcome-profile__monogram svg {
+    width: 90%;
+  }
+}

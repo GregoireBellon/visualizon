@@ -8,26 +8,20 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "start": "node .output/server/index.mjs",
-    "preview": "vite preview",
-    "codegen": "graphql-codegen --config codegen.ts"
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@apollo/client": "^4.3.8",
+    "@libs/mobilizon": "workspace:*",
     "@libs/ui": "workspace:*",
     "@solidjs/web": "catalog:",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/solid-router": "^2.0.0-rc.11",
     "@tanstack/solid-router-devtools": "^2.0.0-rc.9",
     "@tanstack/solid-start": "^2.0.0-rc.9",
-    "graphql": "^16.15.0",
-    "rxjs": "^7.8.2",
     "solid-js": "catalog:",
     "tailwindcss": "catalog:"
   },
   "devDependencies": {
-    "@graphql-codegen/cli": "^8.0.0",
-    "@graphql-codegen/typed-document-node": "^8.0.0",
-    "@graphql-codegen/typescript-operations": "^7.0.1",
     "@solidjs/vite-plugin": "^3",
     "@tanstack/devtools-vite": "0.8.7",
     "typescript": "catalog:",

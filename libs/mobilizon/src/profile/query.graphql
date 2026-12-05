@@ -1,0 +1,75 @@
+query FetchProfileFull($username: String!, $before: DateTime!, $after: DateTime!) {
+  group(preferredUsername: $username) {
+    type
+    preferredUsername
+    name
+    summary
+    domain
+    url
+    suspended
+    avatar { ...PictureDetails }
+    banner { ...PictureDetails }
+    physicalAddress { ...ProfileAddress }
+    allowSeeParticipants
+    manuallyApprovesFollowers
+    openness
+    visibility
+    followersCount
+    followingCount
+    membersCount
+    pastEvents: organizedEvents(beforeDatetime: $before, limit: 5, order: BEGINS_ON, orderDirection: DESC) {
+      total
+      elements { ...EventShort }
+    }
+    upcomingEvents: organizedEvents(afterDatetime: $after, limit: 5, order: BEGINS_ON, orderDirection: ASC) {
+      total
+      elements { ...EventShort }
+    }
+    posts(limit: 10) {
+      total
+      elements { ...PostShort }
+    }
+  }
+}
+
+fragment ProfileAddress on Address {
+  id
+  description
+  street
+  locality
+  postalCode
+  region
+  country
+  geom
+  timezone
+  type
+  url
+  pictureInfo {
+    url
+    author { name url }
+    source { name url }
+  }
+}
+
+fragment EventShort on Event {
+  publishAt
+  title
+  physicalAddress { ...ProfileAddress }
+  status
+  category
+  uuid
+  beginsOn
+  endsOn
+  tags { id slug title }
+  picture { ...Picture }
+}
+
+fragment PostShort on Post {
+  publishAt
+  title
+  id
+  slug
+  url
+  tags { id slug title }
+  picture { ...Picture }
+}

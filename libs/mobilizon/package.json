@@ -1,0 +1,28 @@
+{
+  "name": "@libs/mobilizon",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/generated/operations.ts",
+    "./event": "./src/event/fetch.ts",
+    "./profile": "./src/profile/profile.ts",
+    "./profile/fetch": "./src/profile/fetch.ts"
+  },
+  "scripts": {
+    "codegen": "graphql-codegen --config codegen.ts"
+  },
+  "dependencies": {
+    "@apollo/client": "^4.3.8",
+    "@fedify/vocab": "^2.4.6",
+    "@graphql-typed-document-node/core": "^3.2.0",
+    "graphql": "^16.15.0",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/typed-document-node": "^8.0.0",
+    "@graphql-codegen/typescript-operations": "^7.0.1",
+    "typescript": "catalog:"
+  }
+}

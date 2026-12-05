@@ -1,55 +1,65 @@
-@custom-variant dark (&:is(.dark *, [data-theme='dark'] *));
+@import "./themes/welcome.css";
+
+:root,
+[data-mode="light"] {
+  color-scheme: light;
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+}
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-link: var(--link);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-celadon: var(--celadon);
+  --color-celadon-foreground: var(--celadon-foreground);
+  --color-celadon-border: var(--celadon-border);
+  --color-lilac: var(--lilac);
+  --color-lilac-foreground: var(--lilac-foreground);
+  --color-lilac-border: var(--lilac-border);
+  --color-strawberry: var(--strawberry);
+  --color-strawberry-foreground: var(--strawberry-foreground);
+  --color-strawberry-border: var(--strawberry-border);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-ui);
+  --font-heading: var(--font-display);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-}
-
-:root {
-  --background: #f3faf5;
-  --foreground: #173a40;
-  --primary: #328f97;
-  --primary-foreground: #ffffff;
-  --secondary: #e7f0e8;
-  --secondary-foreground: #173a40;
-  --muted: #e7f0e8;
-  --muted-foreground: #416166;
-  --destructive: #b91c1c;
-  --destructive-foreground: #ffffff;
-  --border: #cbded6;
-  --input: #cbded6;
-  --ring: #328f97;
-  --radius: 0.625rem;
-}
-
-.dark,
-[data-theme="dark"] {
-  --background: #10282d;
-  --foreground: #f3faf5;
-  --primary: #4fb8b2;
-  --primary-foreground: #10282d;
-  --secondary: #1d3b40;
-  --secondary-foreground: #f3faf5;
-  --muted: #1d3b40;
-  --muted-foreground: #b2cbc7;
-  --destructive: #f87171;
-  --destructive-foreground: #10282d;
-  --border: #34545a;
-  --input: #34545a;
-  --ring: #4fb8b2;
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }

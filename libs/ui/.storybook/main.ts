@@ -2,7 +2,7 @@ import type { StorybookConfig } from "storybook-solidjs-vite";
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(ts|tsx)"],
-  addons: ["@storybook/addon-docs", "@storybook/addon-themes"],
+  addons: ["@storybook/addon-docs"],
   framework: "storybook-solidjs-vite",
   async viteFinal(config) {
     const { mergeConfig } = await import("vite");

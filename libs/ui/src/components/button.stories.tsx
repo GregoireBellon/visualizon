@@ -11,7 +11,7 @@ const meta = {
   title: "ui/general/Button",
   component: Button,
   tags: ["autodocs"],
-  args: { children: "Button" },
+  args: { children: "Join online" },
   argTypes: {
     variant: { control: "select", options: variants },
     size: { control: "select", options: sizes },
@@ -51,4 +51,26 @@ export const Sizes: Story = {
 
 export const Disabled: Story = {
   args: { disabled: true },
+};
+
+export const States: Story = {
+  render: (args) => (
+    <div class="p-8 bg-background flex flex-wrap gap-4">
+      <Button {...args}>Join online</Button>
+      <Button {...args} variant="outline">
+        View profile
+      </Button>
+      <Button {...args} disabled>
+        Unavailable
+      </Button>
+    </div>
+  ),
+};
+
+export const Dark: Story = {
+  render: (args) => (
+    <div data-theme="welcome" data-mode="dark" class="p-8 bg-background text-foreground">
+      <Button {...args} />
+    </div>
+  ),
 };

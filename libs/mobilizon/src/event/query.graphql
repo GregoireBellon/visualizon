@@ -12,7 +12,7 @@ query FetchEventFull($uuid: UUID!) {
     category
     onlineAddress
     phoneAddress
-    picture { name url }
+    picture { ...Picture }
     physicalAddress { description street locality postalCode region country geom }
     tags { title slug }
     organizerActor { id preferredUsername name domain url }

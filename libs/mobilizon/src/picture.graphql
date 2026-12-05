@@ -1,0 +1,13 @@
+fragment Picture on Media {
+  uuid
+  ...PictureDetails
+}
+
+fragment PictureDetails on Media {
+  name
+  url
+  alt
+  contentType
+  size
+  metadata { blurhash width height }
+}
