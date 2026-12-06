@@ -15,6 +15,9 @@ export type ProfileData = {
   banner: PictureData | null;
 };
 
+export const groupEventPeriods = ["upcoming", "past"] as const;
+export type GroupEventPeriod = (typeof groupEventPeriods)[number];
+
 type Actor = Pick<ProfileData, "name" | "preferredUsername" | "domain">;
 export const actorHandle = (actor: Actor) =>
   `@${actor.preferredUsername ?? ""}${actor.domain ? `@${actor.domain}` : ""}`;

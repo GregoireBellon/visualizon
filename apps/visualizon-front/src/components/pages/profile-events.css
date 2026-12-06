@@ -1,0 +1,101 @@
+/* Keep the shared profile still for both transitions. */
+:root:active-view-transition-type(profile-events, profile-archive)::view-transition-old(root) {
+  display: none;
+}
+
+:root:active-view-transition-type(profile-events, profile-archive)::view-transition-new(root),
+:root:active-view-transition-type(profile-events, profile-archive)::view-transition-group(root) {
+  animation: none;
+}
+
+:root:active-view-transition-type(profile-events) {
+  .profile-period-indicator {
+    view-transition-name: profile-period-indicator;
+  }
+
+  [data-profile-period-label="upcoming"] {
+    view-transition-name: profile-period-upcoming-label;
+  }
+
+  [data-profile-period-label="past"] {
+    view-transition-name: profile-period-past-label;
+  }
+
+  &::view-transition-group(profile-period-indicator),
+  &::view-transition-group(profile-period-upcoming-label),
+  &::view-transition-group(profile-period-past-label) {
+    animation-duration: 220ms;
+    animation-timing-function: ease-in-out;
+  }
+
+  /* Keep the tab text above the sliding background. */
+  &::view-transition-group(profile-period-upcoming-label),
+  &::view-transition-group(profile-period-past-label) {
+    z-index: 1;
+  }
+
+  &::view-transition-old(profile-period-indicator) {
+    display: none;
+  }
+
+  &::view-transition-new(profile-period-indicator) {
+    block-size: 100%;
+    animation: none;
+  }
+}
+
+:root:active-view-transition-type(profile-archive) {
+  #profile-event-results article {
+    &:has([data-archive-event-entry]) {
+      view-transition-name: match-element;
+      view-transition-class: profile-archive-card var(--archive-entry-delay,)
+        var(--archive-exit-delay,);
+    }
+
+    &:has([data-archive-event-entry="1"]) {
+      --archive-entry-delay: profile-archive-entry-second;
+    }
+
+    &:has([data-archive-event-entry="2"]) {
+      --archive-entry-delay: profile-archive-entry-third;
+    }
+
+    &:has([data-archive-event-exit="1"]) {
+      --archive-exit-delay: profile-archive-exit-second;
+    }
+
+    &:has([data-archive-event-exit="2"]) {
+      --archive-exit-delay: profile-archive-exit-third;
+    }
+  }
+
+  &::view-transition-group(.profile-archive-card) {
+    animation: none;
+  }
+
+  &::view-transition-new(.profile-archive-card),
+  &::view-transition-old(.profile-archive-card) {
+    animation: profile-archive-card-in 220ms ease-out both;
+  }
+
+  &::view-transition-old(.profile-archive-card) {
+    animation-direction: reverse;
+  }
+
+  &::view-transition-new(.profile-archive-entry-second),
+  &::view-transition-old(.profile-archive-exit-second) {
+    animation-delay: 35ms;
+  }
+
+  &::view-transition-new(.profile-archive-entry-third),
+  &::view-transition-old(.profile-archive-exit-third) {
+    animation-delay: 70ms;
+  }
+}
+
+@keyframes profile-archive-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

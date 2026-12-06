@@ -1,0 +1,36 @@
+{
+  "attributedTo": {
+    "domain": null,
+    "id": "687438",
+    "name": "LambdaNantes",
+    "preferredUsername": "lambdanantes",
+    "url": "https://mobilizon.fr/@lambdanantes"
+  },
+  "beginsOn": "2026-11-19T18:00:00Z",
+  "category": "MEETING",
+  "description": "<p>Pour cette édition de Lambda Nantes, nous accueillons Vincent Gallot et Benjamin Thuillier qui viennent nous présenter des particularités des langages Typescript et Scala 3.</p><p>Nous remercions Epitech Nantes pour son accueil toujours généreux et précieux ! Comme à l&#39;accoutumée l&#39;effort sera récompensé par du réconfort (en option et avec modération) : nous poursuivrons les discussions dans un lieu accueillant des alentours.</p><h3>FIBONACCI DANS LE SYSTÈME DE TYPES DE <em>TYPESCRIPT</em></h3><p>La raison d&#39;être de TypeScript réside en son type-system, qui est parfois amicalement moqué comme étant trop profond pour son propre bien. Mais jusqu&#39;à quel point peut-on le pousser ? Avec l&#39;exemple de la fonction Fibonacci écrite entièrement au type-level, nous explorerons la puissance comiquement grande de ce langage dans un langage, avec (peut-être) quelques enseignements à la clé.</p><p><a target=\"_blank\" rel=\"noopener noreferrer ugc\" href=\"https://www.linkedin.com/in/vgallot/\"><u><strong>Vincent Gallot</strong></u></a>, ingénieur Centrale Nantes, dev full-stack depuis ~2 ans, chez <a target=\"_blank\" rel=\"noopener noreferrer ugc\" href=\"https://galadrim.fr/\"><u>Galadrim</u></a></p><h3>DÉMYSTIFIER DERIVES : LA DÉRIVATION AUTOMATIQUE EN <em>SCALA 3</em>, UN EXEMPLE PAS À PAS</h3><p>Depuis Scala 3, avec derives Encoder on ajoute une ligne, le compilateur fait le reste. Dans cette présentation, on construit ce mécanisme nous-mêmes, étape par étape : une <em>typeclass</em> dérivée automatiquement pour n’importe quel type produit ou somme.</p><p><a target=\"_blank\" rel=\"noopener noreferrer ugc\" href=\"https://www.linkedin.com/in/benjamin-thuillier/\"><u><strong>Benjamin Thuillier</strong></u></a>: développeur fonctionnel depuis ~15 ans, aujourd’hui chez Conduktor sur la gouvernance Kafka. Scala au quotidien, OCaml par curiosité. Il écrit sur <a target=\"_blank\" rel=\"noopener noreferrer ugc\" href=\"http://gilwath.com\"><u>gilwath.com</u></a>.</p>",
+  "endsOn": "2026-11-19T20:00:00Z",
+  "id": "213413",
+  "onlineAddress": null,
+  "organizerActor": null,
+  "phoneAddress": null,
+  "physicalAddress": {
+    "country": "France",
+    "description": "2 Place Louis Daubenton",
+    "geom": "-1.575386;47.209331",
+    "locality": "Nantes",
+    "postalCode": "44100",
+    "region": "Loire-Atlantique",
+    "street": "2 Place Louis Daubenton"
+  },
+  "picture": {
+    "name": "logo.png",
+    "url": "https://mobilizon.fr/media/0b2d9e748410540fb17c726f0cb69b86d320b53e123c93921fdff366d52c8c00.png?name=logo.png"
+  },
+  "status": "CONFIRMED",
+  "tags": [],
+  "title": "Lambda Nantes 14 : Typescript & Scala 3",
+  "url": "https://mobilizon.fr/events/97dd0650-9d0d-42bb-b02b-face3259d69d",
+  "uuid": "97dd0650-9d0d-42bb-b02b-face3259d69d",
+  "visibility": "PUBLIC"
+}

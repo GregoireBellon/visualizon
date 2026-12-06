@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AtChar123usernameChar125RouteImport } from './routes/@{$username}'
+import { Route as AtChar123usernameChar125IndexRouteImport } from './routes/@{$username}.index'
+import { Route as AtChar123usernameChar125EventsRouteImport } from './routes/@{$username}.events'
 import { Route as EventsUuidRouteImport } from './routes/events/$uuid'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,6 +26,18 @@ const AtChar123usernameChar125Route =
     path: '/@{$username}',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AtChar123usernameChar125IndexRoute =
+  AtChar123usernameChar125IndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AtChar123usernameChar125Route,
+  } as any)
+const AtChar123usernameChar125EventsRoute =
+  AtChar123usernameChar125EventsRouteImport.update({
+    id: '/events',
+    path: '/events',
+    getParentRoute: () => AtChar123usernameChar125Route,
+  } as any)
 const EventsUuidRoute = EventsUuidRouteImport.update({
   id: '/events/$uuid',
   path: '/events/$uuid',
@@ -32,31 +46,47 @@ const EventsUuidRoute = EventsUuidRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/@{$username}': typeof AtChar123usernameChar125Route
+  '/@{$username}': typeof AtChar123usernameChar125RouteWithChildren
+  '/@{$username}/events': typeof AtChar123usernameChar125EventsRoute
   '/events/$uuid': typeof EventsUuidRoute
+  '/@{$username}/': typeof AtChar123usernameChar125IndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/@{$username}': typeof AtChar123usernameChar125Route
+  '/@{$username}/events': typeof AtChar123usernameChar125EventsRoute
   '/events/$uuid': typeof EventsUuidRoute
+  '/@{$username}': typeof AtChar123usernameChar125IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/@{$username}': typeof AtChar123usernameChar125Route
+  '/@{$username}': typeof AtChar123usernameChar125RouteWithChildren
+  '/@{$username}/events': typeof AtChar123usernameChar125EventsRoute
   '/events/$uuid': typeof EventsUuidRoute
+  '/@{$username}/': typeof AtChar123usernameChar125IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/@{$username}' | '/events/$uuid'
+  fullPaths:
+    | '/'
+    | '/@{$username}'
+    | '/@{$username}/events'
+    | '/events/$uuid'
+    | '/@{$username}/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/@{$username}' | '/events/$uuid'
-  id: '__root__' | '/' | '/@{$username}' | '/events/$uuid'
+  to: '/' | '/@{$username}/events' | '/events/$uuid' | '/@{$username}'
+  id:
+    | '__root__'
+    | '/'
+    | '/@{$username}'
+    | '/@{$username}/events'
+    | '/events/$uuid'
+    | '/@{$username}/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AtChar123usernameChar125Route: typeof AtChar123usernameChar125Route
+  AtChar123usernameChar125Route: typeof AtChar123usernameChar125RouteWithChildren
   EventsUuidRoute: typeof EventsUuidRoute
 }
 
@@ -76,6 +106,20 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof AtChar123usernameChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/@{$username}/': {
+      id: '/@{$username}/'
+      path: '/'
+      fullPath: '/@{$username}/'
+      preLoaderRoute: typeof AtChar123usernameChar125IndexRouteImport
+      parentRoute: typeof AtChar123usernameChar125Route
+    }
+    '/@{$username}/events': {
+      id: '/@{$username}/events'
+      path: '/events'
+      fullPath: '/@{$username}/events'
+      preLoaderRoute: typeof AtChar123usernameChar125EventsRouteImport
+      parentRoute: typeof AtChar123usernameChar125Route
+    }
     '/events/$uuid': {
       id: '/events/$uuid'
       path: '/events/$uuid'
@@ -86,9 +130,25 @@ declare module '@tanstack/solid-router' {
   }
 }
 
+interface AtChar123usernameChar125RouteChildren {
+  AtChar123usernameChar125EventsRoute: typeof AtChar123usernameChar125EventsRoute
+  AtChar123usernameChar125IndexRoute: typeof AtChar123usernameChar125IndexRoute
+}
+
+const AtChar123usernameChar125RouteChildren: AtChar123usernameChar125RouteChildren =
+  {
+    AtChar123usernameChar125EventsRoute: AtChar123usernameChar125EventsRoute,
+    AtChar123usernameChar125IndexRoute: AtChar123usernameChar125IndexRoute,
+  }
+
+const AtChar123usernameChar125RouteWithChildren =
+  AtChar123usernameChar125Route._addFileChildren(
+    AtChar123usernameChar125RouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AtChar123usernameChar125Route: AtChar123usernameChar125Route,
+  AtChar123usernameChar125Route: AtChar123usernameChar125RouteWithChildren,
   EventsUuidRoute: EventsUuidRoute,
 }
 export const routeTree = rootRouteImport

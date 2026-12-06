@@ -17,17 +17,40 @@ query FetchProfileFull($username: String!, $before: DateTime!, $after: DateTime!
     followersCount
     followingCount
     membersCount
-    pastEvents: organizedEvents(beforeDatetime: $before, limit: 5, order: BEGINS_ON, orderDirection: DESC) {
+    pastEvents: organizedEvents(beforeDatetime: $before, limit: 3, order: BEGINS_ON, orderDirection: DESC) {
       total
       elements { ...EventShort }
     }
-    upcomingEvents: organizedEvents(afterDatetime: $after, limit: 5, order: BEGINS_ON, orderDirection: ASC) {
+    upcomingEvents: organizedEvents(afterDatetime: $after, limit: 3, order: BEGINS_ON, orderDirection: ASC) {
       total
       elements { ...EventShort }
     }
     posts(limit: 10) {
       total
       elements { ...PostShort }
+    }
+  }
+}
+
+query FetchGroupEventPage(
+  $username: String!
+  $before: DateTime
+  $after: DateTime
+  $direction: SortDirection!
+  $page: Int!
+  $limit: Int!
+) {
+  group(preferredUsername: $username) {
+    organizedEvents(
+      beforeDatetime: $before
+      afterDatetime: $after
+      page: $page
+      limit: $limit
+      order: BEGINS_ON
+      orderDirection: $direction
+    ) {
+      total
+      elements { ...EventShort }
     }
   }
 }

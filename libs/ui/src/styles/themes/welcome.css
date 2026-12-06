@@ -39,6 +39,12 @@
   --strawberry: light-dark(#f4a8bd, #f7b1c7);
   --strawberry-foreground: #571f39;
   --strawberry-border: light-dark(#a75673, var(--strawberry));
+  --butter-yellow: light-dark(#f5db88, #eed07c);
+  --butter-yellow-foreground: #473512;
+  --butter-yellow-border: light-dark(#90702d, #f8de99);
+  --sky-blue: light-dark(#add8f2, #a5cded);
+  --sky-blue-foreground: #1d3650;
+  --sky-blue-border: light-dark(#4e7599, #b9ddfa);
   --chart-1: var(--link);
   --chart-2: var(--celadon-border);
   --chart-3: var(--lilac-border);

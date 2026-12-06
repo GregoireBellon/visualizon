@@ -19,7 +19,8 @@
     "@tanstack/solid-router-devtools": "^2.0.0-rc.9",
     "@tanstack/solid-start": "^2.0.0-rc.9",
     "solid-js": "catalog:",
-    "tailwindcss": "catalog:"
+    "tailwindcss": "catalog:",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3",

@@ -1,0 +1,49 @@
+{
+  "attributedTo": {
+    "domain": null,
+    "id": "687438",
+    "name": "LambdaNantes",
+    "preferredUsername": "lambdanantes",
+    "url": "https://mobilizon.fr/@lambdanantes"
+  },
+  "beginsOn": "2022-05-19T17:00:00Z",
+  "category": "LEARNING",
+  "description": "<p>LambdaNantes est une collection d&#39;évènements (récurrents) qui s&#39;intéressent à l&#39;utilisation des langages &quot;dit <em>Applicatifs</em>&quot; (ou fonctionnels).</p><p></p><p>Pour cette première rencontre, nous vous proposons deux événements articulés autours de l&#39;utilisation de la <strong>programmation fonctionnelle </strong>dans les bureaux Nantais de <a target=\"_blank\" rel=\"noopener noreferrer ugc\" href=\"https://www.sfeir.com/fr/\"><strong>SFEIR: 40 Rue la Tour d&#39;Auvergne Halle 6 - étage 2, 44200 Nantes</strong></a><strong> </strong>(que nous remercions hyper chaleureusement pour leur accueil) ! En plus de ces deux conférences de classe internationnale, nous vous proposerons, ensuite, un petit verre de l&#39;amitié dans un café à proximité (probablement l&#39;inénarrable <strong>Bubar</strong> pour faire connaissance, discuter du futur de l&#39;événement et de programmation fonctionnelles. Vous êtes tous les bienvenus, <em>venez comme vous êtes </em>!</p><p></p><h2>La réutilisation des fonctions n&#39;est qu&#39;un<em> vœu pieux</em></h2><p>Par <a target=\"_blank\" rel=\"noopener noreferrer ugc\" href=\"https://twitter.com/NicolasRinaudo\">Nicolas Rinaudo, </a>CTO de <a target=\"_blank\" rel=\"noopener noreferrer ugc\" href=\"https://besedo.com/\">Besedo</a></p><p></p><p>La littérature sur la programmation fonctionnelle est remplie de mots comme Monad, Functor, ... qui peuvent être un peu intimidants au début. La plupart des explications ont tendance à ne pas beaucoup aider à ce sujet - encodage d&#39;effets, théorie des catégories... cela peut être proprement terrifiant pour les développeurs terre-à-terre qui veulent juste écrire du code.L&#39;objectif de cette présentation est de montrer comment ces abstractions apparaissent très naturellement dans des projets très concrets, et comment elles vous permettent de penser au problème que vous essayez de résoudre plutôt que de vous concentrer sur un bruit non pertinent.À la fin de la présentation, les participants auront une solide intuition de ce que sont Functor, Apply, Applicative, FlatMap et Monad, quel problème ils résolvent et comment, et quand (ou quand ne pas) les utiliser.</p><p></p><p><strong>A propos de Nicolas</strong></p><blockquote><p>Nicolas est le directeur technique de Besedo, où nous utilisons Scala pour modérer de gros volumes de contenu généré par les utilisateurs et faire des choses bizarres aux modèles d&#39;apprentissage automatique.</p><p>Après de trop nombreuses années en tant que programmeur Java et un bref passage dans le marketing, Nicolas a découvert la programmation fonctionnelle à travers Scala et en est tombé amoureux. Depuis lors, il s&#39;est donné pour mission d&#39;apprendre et d&#39;expliquer les aspects effrayants, en se concentrant sur les applications pratiques.</p><p>Nicolas est également l&#39;auteur et le seul mainteneur de quelques bibliothèques OSS utiles, comme kantan.csv.</p></blockquote><p></p><p></p><h2>Abstraction d&#39;effets au travers de stream processing par l&#39;entremise d&#39;une monade gratuite</h2><p>Par <a target=\"_blank\" rel=\"noopener noreferrer ugc\" href=\"https://twitter.com/lebalifant\">Romain Lecomte</a>, développeur chez <a target=\"_blank\" rel=\"noopener noreferrer ugc\" href=\"https://www.conduktor.io/\">Conduktor</a></p><p></p><p>Nous voulions un outil léger pour démarrer un cluster Kafka localement sans Docker ni aucun outil spécifique. Pour cela nous avons codé un (très simple) gestionnaire de tâches systèmes en Scala avec un style fonctionnel.</p><p>Dans ce voyage, j&#39;ai fait une utilisation intéressante d&#39;une structure fonctionnelle, qui peut être utile dans certains cas spécifiques.</p><p></p><p><strong>A propos de Romain Lecomte</strong></p><blockquote><p>Romain Lecomte est un développeur chez Conduktor. Il aime Scala, Haskell et d&#39;autres truc.</p><p><u>Note additionnelle de la personne qui a publié l&#39;événement:</u> Il n&#39;aime pas trop écrire des bios et des résumés de présentations.</p></blockquote><p></p><p></p><p>Nous sommes super impatients de vous voir.</p><p>Nous remercions <strong>SFEIR</strong> (et <strong>Julien Tanguy</strong>) pour la mise en relation. <strong>Nicolas </strong>et <strong>Romain </strong>pour leur preśence, et vous tous, qui tâcherez de donner du sens à cet événement!</p>",
+  "endsOn": "2022-05-19T20:00:00Z",
+  "id": "133975",
+  "onlineAddress": null,
+  "organizerActor": null,
+  "phoneAddress": null,
+  "physicalAddress": {
+    "country": "France",
+    "description": "40 Rue La Tour d’Auvergne",
+    "geom": "-1.560297;47.20603",
+    "locality": "Nantes",
+    "postalCode": "44200",
+    "region": "Loire-Atlantique",
+    "street": "40 Rue La Tour d’Auvergne"
+  },
+  "picture": {
+    "name": "cover.jpg",
+    "url": "https://mobilizon.fr/media/9f942b48b7faa615c555d48bdb2e3ee6a4e731045f9f45d0c05f32c27d089488.jpg?name=cover.jpg"
+  },
+  "status": "CONFIRMED",
+  "tags": [
+    {
+      "slug": "nantes-113",
+      "title": "Nantes"
+    },
+    {
+      "slug": "programmation",
+      "title": "programmation"
+    },
+    {
+      "slug": "scala",
+      "title": "scala"
+    }
+  ],
+  "title": "LambdaNantes 1: Réutilisation de fonctions et abstraction d'effets",
+  "url": "https://mobilizon.fr/events/cbdc5c90-107a-4c49-872a-8671644a2cb5",
+  "uuid": "cbdc5c90-107a-4c49-872a-8671644a2cb5",
+  "visibility": "PUBLIC"
+}

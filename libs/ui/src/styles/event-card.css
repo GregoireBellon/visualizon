@@ -1,0 +1,112 @@
+.event-card {
+  --ticket-body: oklch(from var(--ticket-surface) l calc(c * 0.8) h);
+  --ticket-header: oklch(from var(--ticket-surface) min(0.94, calc(l + 0.06)) calc(c * 0.55) h);
+}
+
+.event-card__header,
+.event-card__body,
+.event-card:not([data-completed])::before,
+.event-card:not([data-completed])::after {
+  border: 1px solid var(--ticket-border);
+}
+
+.event-card__header {
+  min-block-size: 4.25rem;
+}
+
+.event-card__header,
+.event-card:not([data-completed])::before {
+  border-block-end: 0;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background-color: var(--ticket-header);
+}
+
+.event-card__body {
+  padding: 0 calc(0.5rem - 1px) calc(0.5rem - 1px);
+}
+
+.event-card__body,
+.event-card:not([data-completed])::after {
+  border-block-start: 0;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background-color: var(--ticket-body);
+}
+
+.event-card__tear {
+  /* Overlap the two surfaces so their joins stay closed when the card rotates. */
+  block-size: calc(1rem + 2px);
+  margin-block: -1px;
+}
+
+.event-card:not([data-completed]) {
+  --notch-radius: 0.375rem;
+  --notch-cutout: transparent var(--notch-radius), black 0;
+  --notch-outline: var(--ticket-border) calc(var(--notch-radius) + 1px), transparent 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+
+  :is(.event-card__header, .event-card__body) {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .event-card__header {
+    min-block-size: 4.75rem;
+  }
+
+  .event-card__body {
+    padding-block-start: 0.5rem;
+  }
+
+  /* Mask only the painted surfaces so the link still covers both rows. */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    grid-column: 1 / 2;
+    inset: 0;
+    background-origin: border-box;
+    background-image:
+      radial-gradient(circle at left var(--notch-center), var(--notch-outline)),
+      radial-gradient(circle at right var(--notch-center), var(--notch-outline));
+    mask-image:
+      radial-gradient(circle at left var(--notch-center), var(--notch-cutout)),
+      radial-gradient(circle at right var(--notch-center), var(--notch-cutout));
+    mask-composite: intersect;
+  }
+
+  &::before {
+    /* Extend into the body by 1px, keeping both notch centers on the row boundary. */
+    --notch-center: calc(100% - 1px);
+    grid-row: 1 / 2;
+    inset-block-end: -1px;
+  }
+
+  &::after {
+    --notch-center: 0px;
+    grid-row: 2 / 3;
+  }
+
+  .event-card__header::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--notch-radius);
+    inset-block-end: 0;
+    border-block-start: 1px dashed color-mix(in oklab, currentColor 50%, transparent);
+  }
+}
+
+.event-card__imprint::after {
+  content: "";
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 3px,
+    currentColor 3px 5px,
+    transparent 5px 8px
+  );
+}

@@ -2,6 +2,8 @@ import { fetchEventFull } from "@libs/mobilizon/event";
 import { createFileRoute, notFound } from "@tanstack/solid-router";
 
 export const Route = createFileRoute("/events/$uuid")({
+  // Event queries bypass Apollo's cache, so keep hover preload data in the router.
+  preloadStaleTime: 30_000,
   loader: async ({ params }) => {
     const event = await fetchEventFull(params.uuid);
     if (!event) throw notFound();
