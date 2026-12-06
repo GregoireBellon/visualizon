@@ -76,7 +76,7 @@ export function ProfileEventResults(props: {
     <Show
       when={props.events?.length}
       fallback={
-        <p class="rounded-md border border-border bg-surface px-4 py-4 text-sm text-muted-foreground">
+        <p class="grid min-h-24 place-items-center self-stretch rounded-md border border-border bg-surface p-4 text-center text-sm text-muted-foreground">
           {props.events === undefined
             ? "Impossible de charger les événements pour le moment."
             : (props.page ?? 1) > 1

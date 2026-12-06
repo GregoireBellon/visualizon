@@ -75,7 +75,12 @@ export function ProfileArchiveSection(
       <div
         id={props.resultsId}
         data-profile-archive-results=""
-        class="grid min-h-24 content-start gap-4"
+        class={[
+          "grid gap-4",
+          props.section === "events" &&
+            "-mx-2 items-start overflow-y-auto p-2 scrollbar-gutter-stable",
+          props.section === "events" && !props.archive ? "h-96" : "min-h-24 content-start",
+        ]}
       >
         {props.children}
       </div>

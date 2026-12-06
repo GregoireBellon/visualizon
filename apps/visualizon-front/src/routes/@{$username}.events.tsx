@@ -29,16 +29,18 @@ export const Route = createFileRoute("/@{$username}/events")({
   validateSearch: paginationSearchSchema,
   loaderDeps: ({ search }) => ({
     page: search.page ?? firstPage,
-    period: search.period ?? "upcoming",
+    period: search.period,
   }),
   preloadStaleTime: 30_000,
   loader: async ({ params, deps, parentMatchPromise }) => {
-    const parent = await parentMatchPromise;
-    if (parent.loaderData?.profile.type !== "GROUP") throw notFound();
+    const { loaderData } = await parentMatchPromise;
+    if (loaderData?.profile.type !== "GROUP") throw notFound();
 
-    return getEventPage({
-      data: { username: params.username, ...deps, now: parent.loaderData.now },
+    const period = deps.period ?? loaderData.defaultPeriod;
+    const result = await getEventPage({
+      data: { username: params.username, page: deps.page, period, now: loaderData.now },
     });
+    return { ...result, period };
   },
   head: ({ params }) => ({
     links: [{ rel: "canonical", href: `${mobilizonProfileHref(params.username)}/events` }],
@@ -51,7 +53,7 @@ function ProfileArchiveRoute() {
   const profile = profileRoute.useLoaderData();
   const params = Route.useParams();
   const deps = Route.useLoaderDeps();
-  const preview = () => profile().previews?.[deps().period] ?? [];
+  const preview = () => profile().previews?.[data().period] ?? [];
   const events = () => {
     const archive = data().events;
     const previewEvents = preview();
@@ -68,14 +70,14 @@ function ProfileArchiveRoute() {
     <>
       <ProfileEventResults
         events={events()}
-        period={deps().period}
+        period={data().period}
         page={deps().page}
         previewCount={deps().page === firstPage ? preview().length : undefined}
       />
       <ProfileArchivePagination
         section="events"
         username={params().username}
-        period={deps().period}
+        period={data().period}
         page={deps().page}
         hasNext={data().hasNext}
       />

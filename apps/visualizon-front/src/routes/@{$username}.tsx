@@ -48,7 +48,11 @@ function ProfileRoute() {
   const activeChild = useChildMatches({ select: (matches) => matches[0]?.routeId });
   const eventsArchive = () => activeChild() === "/@{$username}/events";
   const postsArchive = () => activeChild() === "/@{$username}/p";
-  const period = () => search().period ?? (eventsArchive() ? "upcoming" : data().defaultPeriod);
+  const period = () => search().period ?? data().defaultPeriod;
+  const showEventPreview = () => {
+    const previews = data().previews;
+    return !previews || previews.upcoming.length > 0 || previews.past.length > 0;
+  };
 
   return (
     <PublicProfile
@@ -57,7 +61,7 @@ function ProfileRoute() {
       location={eventsArchive() || postsArchive() ? null : data().location}
     >
       <Show when={data().profile.type === "GROUP"} fallback={<Outlet />}>
-        <Show when={!postsArchive()}>
+        <Show when={!postsArchive() && (eventsArchive() || showEventPreview())}>
           <ProfileEventsSection
             username={params().username}
             archive={eventsArchive()}
