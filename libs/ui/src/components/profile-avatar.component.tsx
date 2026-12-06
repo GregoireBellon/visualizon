@@ -10,21 +10,33 @@ function initials(name: string) {
   return letters.join("").toLocaleUpperCase();
 }
 
-export function ProfileAvatar(props: { name: string; image?: Omit<ImageSource, "alt"> }) {
+function syncImageState(image: HTMLImageElement) {
+  if (!image.complete) return;
+
+  const loaded = image.naturalWidth > 0;
+  image.hidden = !loaded;
+  image.toggleAttribute("data-loaded", loaded);
+}
+
+export function ProfileAvatar(props: {
+  name: string;
+  image?: Omit<ImageSource, "alt">;
+  variant?: "map-pin";
+}) {
   return (
-    <div class="profile-avatar" aria-hidden="true">
+    <div
+      class={["profile-avatar", { "profile-avatar--map-pin": props.variant === "map-pin" }]}
+      aria-hidden="true"
+    >
       <span>{initials(props.name)}</span>
       <Picture
         src={props.image?.src}
         width={props.image?.width}
         height={props.image?.height}
         alt=""
-        onError={(event) => {
-          event.currentTarget.hidden = true;
-        }}
-        onLoad={(event) => {
-          event.currentTarget.hidden = false;
-        }}
+        ref={syncImageState}
+        onError={(event) => syncImageState(event.currentTarget)}
+        onLoad={(event) => syncImageState(event.currentTarget)}
       />
     </div>
   );

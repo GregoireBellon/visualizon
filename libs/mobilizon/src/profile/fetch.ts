@@ -46,7 +46,7 @@ export async function fetchPublicProfile(username: string): Promise<ProfileData 
   };
 }
 
-export async function fetchPublicGroupPreviews(username: string, now: number) {
+export async function fetchPublicGroupOverview(username: string, now: number) {
   const { data } = await apolloClient.query({
     query: FetchProfileFullDocument,
     variables: {
@@ -59,6 +59,7 @@ export async function fetchPublicGroupPreviews(username: string, now: number) {
   });
 
   return {
+    address: data?.group?.physicalAddress ?? null,
     upcoming: data?.group?.upcomingEvents?.elements ?? [],
     past: data?.group?.pastEvents?.elements ?? [],
     posts: data?.group?.posts?.elements ?? [],

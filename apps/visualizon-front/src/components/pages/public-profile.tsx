@@ -6,12 +6,18 @@ import {
 import { Container } from "@libs/ui/components/container";
 import { Page } from "@libs/ui/components/page";
 import { ProfileCard } from "@libs/ui/components/profile-card";
+import { ProfileMap } from "@libs/ui/components/profile-map";
 import { RichTextSection } from "@libs/ui/components/rich-text-section";
 import { useTheme } from "@libs/ui/components/theme-provider";
 import type { ThemeId } from "@libs/ui/lib/theme";
 import { dynamicComponent, type Component, type ParentProps } from "solid-js";
+import type { ProfileLocation } from "../../lib/profile/location";
 
-type ProfileProps = ParentProps<{ profile: ProfileData; sourceHref: string }>;
+type ProfileProps = ParentProps<{
+  profile: ProfileData;
+  sourceHref: string;
+  location: ProfileLocation | null;
+}>;
 
 function pictureProps(picture: ProfileData["avatar"]) {
   return {
@@ -48,6 +54,13 @@ function WelcomePublicProfile(props: ProfileProps) {
           contentClass="text-justify text-pretty"
         />
         {props.children}
+        <ProfileMap
+          coordinates={props.location?.coordinates}
+          address={props.location?.addressLines.join(", ")}
+          name={actorName(props.profile)}
+          avatar={pictureProps(props.profile.avatar)}
+          frameClass="-mx-5 sm:-mx-7"
+        />
       </Container>
     </Page>
   );

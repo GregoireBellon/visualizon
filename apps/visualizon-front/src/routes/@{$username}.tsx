@@ -1,5 +1,5 @@
 import { mobilizonProfileHref, type GroupEventPeriod } from "@libs/mobilizon/profile";
-import { fetchPublicGroupPreviews, fetchPublicProfile } from "@libs/mobilizon/profile/fetch";
+import { fetchPublicGroupOverview, fetchPublicProfile } from "@libs/mobilizon/profile/fetch";
 import { createFileRoute, notFound, Outlet, useChildMatches } from "@tanstack/solid-router";
 import { createServerFn } from "@tanstack/solid-start";
 import { Show } from "solid-js";
@@ -8,6 +8,7 @@ import { ProfileEventResults, ProfileEventsSection } from "../components/pages/p
 import { ProfilePostResults } from "../components/pages/profile-posts";
 import { PublicProfile } from "../components/pages/public-profile";
 import { eventCards } from "../lib/profile/event-cards";
+import { profileLocation } from "../lib/profile/location";
 import { postCards } from "../lib/profile/post-cards";
 import { profileSearchSchema, profileUsernameSchema } from "../lib/validation/profile";
 
@@ -20,16 +21,17 @@ const getPublicProfile = createServerFn({ method: "GET" })
     const now = Date.now();
     const group =
       profile.type === "GROUP"
-        ? await fetchPublicGroupPreviews(username, now).catch(() => null)
+        ? await fetchPublicGroupOverview(username, now).catch(() => null)
         : null;
     const previews = group && {
       upcoming: eventCards(group.upcoming, now),
       past: eventCards(group.past, now),
     };
+    const location = profileLocation(group?.address);
     const defaultPeriod: GroupEventPeriod =
       !previews?.upcoming.length && previews?.past.length ? "past" : "upcoming";
     const postPreview = group ? postCards(group.posts) : undefined;
-    return { profile, now, previews, defaultPeriod, postPreview };
+    return { profile, now, previews, defaultPeriod, postPreview, location };
   });
 
 export const Route = createFileRoute("/@{$username}")({
@@ -49,7 +51,11 @@ function ProfileRoute() {
   const period = () => search().period ?? (eventsArchive() ? "upcoming" : data().defaultPeriod);
 
   return (
-    <PublicProfile profile={data().profile} sourceHref={mobilizonProfileHref(params().username)}>
+    <PublicProfile
+      profile={data().profile}
+      sourceHref={mobilizonProfileHref(params().username)}
+      location={eventsArchive() || postsArchive() ? null : data().location}
+    >
       <Show when={data().profile.type === "GROUP"} fallback={<Outlet />}>
         <Show when={!postsArchive()}>
           <ProfileEventsSection

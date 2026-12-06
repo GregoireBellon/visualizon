@@ -1,0 +1,37 @@
+/* Keep the paper and its shadow behind the interactive canvas. */
+.profile-map-paper::before,
+.profile-map-paper::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.profile-map-paper::before {
+  z-index: -1;
+  inset: -4px;
+  background: linear-gradient(150deg, light-dark(#fffcf4, #ede1c8), light-dark(#f5ead5, #d6c6a9));
+  clip-path: polygon(
+    0.4% 1.6%,
+    20% 0,
+    44% 1%,
+    67% 0.3%,
+    84% 1.2%,
+    99.3% 0.5%,
+    100% 30%,
+    99.5% 66%,
+    100% 98.5%,
+    76% 100%,
+    52% 98.7%,
+    27% 99.8%,
+    0 98.4%,
+    0.5% 67%,
+    0 36%
+  );
+}
+
+.profile-map-paper::after {
+  z-index: -2;
+  inset: 3px 1px -3px;
+  background: rgb(56 36 18 / 23%);
+  filter: blur(5px);
+}

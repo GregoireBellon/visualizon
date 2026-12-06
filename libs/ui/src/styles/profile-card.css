@@ -60,6 +60,19 @@
   display: none;
 }
 
+.profile-avatar:has(img[data-loaded]) > span {
+  visibility: hidden;
+}
+
+.profile-avatar--map-pin {
+  width: 100%;
+  border: 0;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.75rem;
+}
+
 .profile-card__banner {
   width: 100%;
   height: auto;
