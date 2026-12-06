@@ -1,11 +1,10 @@
 import { mobilizonProfileHref } from "@libs/mobilizon/profile";
 import { fetchPublicGroupEventPage } from "@libs/mobilizon/profile/fetch";
-import { buttonVariants } from "@libs/ui/components/button";
-import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/solid-router";
+import { createFileRoute, getRouteApi, notFound } from "@tanstack/solid-router";
 import { createServerFn } from "@tanstack/solid-start";
-import { createMemo, Show } from "solid-js";
+import { ProfileArchivePagination } from "../components/pages/profile-archive";
 import { ProfileEventResults } from "../components/pages/profile-events";
-import { firstPage, paginationLinks, paginationSearchSchema } from "../lib/pagination";
+import { firstPage, paginationSearchSchema } from "../lib/pagination";
 import { eventCards } from "../lib/profile/event-cards";
 import { profileEventPageInputSchema } from "../lib/validation/profile";
 
@@ -52,7 +51,6 @@ function ProfileArchiveRoute() {
   const profile = profileRoute.useLoaderData();
   const params = Route.useParams();
   const deps = Route.useLoaderDeps();
-  const links = createMemo(() => paginationLinks(deps().page, data().hasNext));
   const preview = () => profile().previews?.[deps().period] ?? [];
   const events = () => {
     const archive = data().events;
@@ -74,37 +72,13 @@ function ProfileArchiveRoute() {
         page={deps().page}
         previewCount={deps().page === firstPage ? preview().length : undefined}
       />
-      <Show when={links().previous || links().next}>
-        <nav aria-label="Pages d’événements" class="flex flex-wrap items-center gap-3">
-          <Show when={links().previous}>
-            {(previous) => (
-              <Link
-                to="/@{$username}/events"
-                params={params()}
-                search={{ ...previous(), period: deps().period }}
-                hash="evenements"
-                class={buttonVariants({ variant: "outline" })}
-              >
-                <span aria-hidden="true">←</span> Précédent
-              </Link>
-            )}
-          </Show>
-          <span class="text-sm text-muted-foreground">Page {deps().page}</span>
-          <Show when={links().next}>
-            {(next) => (
-              <Link
-                to="/@{$username}/events"
-                params={params()}
-                search={{ ...next(), period: deps().period }}
-                hash="evenements"
-                class={buttonVariants({ variant: "outline" })}
-              >
-                Suivant <span aria-hidden="true">→</span>
-              </Link>
-            )}
-          </Show>
-        </nav>
-      </Show>
+      <ProfileArchivePagination
+        section="events"
+        username={params().username}
+        period={deps().period}
+        page={deps().page}
+        hasNext={data().hasNext}
+      />
     </>
   );
 }

@@ -150,10 +150,4 @@ export function EventCard(props: EventCardProps) {
   );
 }
 
-export function EventCardGallery(props: ParentProps) {
-  return (
-    <div class="grid max-w-[59rem] grid-cols-[repeat(auto-fit,minmax(min(100%,max(16rem,calc((100%-2rem)/3))),1fr))] items-start gap-4">
-      {props.children}
-    </div>
-  );
-}
+export { CardGallery as EventCardGallery } from "#components/card";

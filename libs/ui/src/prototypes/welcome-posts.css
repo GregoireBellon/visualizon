@@ -1,0 +1,233 @@
+.welcome-posts {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.welcome-posts__main {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+}
+
+.welcome-posts__header {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.welcome-posts__header a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.welcome-posts__header p {
+  color: var(--muted-foreground);
+}
+
+.welcome-posts__list {
+  display: grid;
+  align-items: start;
+  gap: clamp(1rem, 3vw, 1.5rem);
+}
+
+.welcome-posts__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.welcome-posts__title {
+  font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.welcome-posts__title a {
+  color: inherit;
+}
+
+.welcome-posts__title a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.welcome-posts__card:has(a:focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.welcome-posts__card:hover .welcome-posts__title a,
+.welcome-posts__title a:focus-visible {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.welcome-posts__title a:focus-visible {
+  outline: none;
+}
+
+.welcome-posts__excerpt {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.welcome-posts__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.welcome-posts__footer span {
+  color: var(--link);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.welcome-posts__picture {
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) * 0.7);
+  object-fit: cover;
+}
+
+.welcome-posts__picture[data-kind="poster"] {
+  background: var(--muted);
+  object-fit: contain;
+}
+
+.welcome-posts__picture[hidden] {
+  display: none;
+}
+
+[data-concept="digest"] {
+  max-width: 34rem;
+}
+
+[data-concept="digest"] .welcome-posts__list {
+  gap: 0.75rem;
+}
+
+[data-concept="digest"] .welcome-posts__card {
+  gap: 0.25rem 0.875rem;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+
+[data-concept="digest"] .welcome-posts__card:has(.welcome-posts__picture:not([hidden])) {
+  grid-template-columns: clamp(4.25rem, 19vw, 5rem) minmax(0, 1fr);
+}
+
+[data-concept="digest"] .welcome-posts__picture {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  aspect-ratio: 1;
+}
+
+[data-concept="digest"] .welcome-posts__title {
+  align-self: end;
+}
+
+[data-concept="digest"] .welcome-posts__footer {
+  align-self: start;
+  margin-top: 0;
+}
+
+[data-concept="journal"] .welcome-posts__card:has(.welcome-posts__picture:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 17vw, 8rem);
+  column-gap: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+[data-concept="journal"] .welcome-posts__picture {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  aspect-ratio: 1;
+}
+
+@media (max-width: 32rem) {
+  [data-concept="journal"] .welcome-posts__picture {
+    grid-row: 1;
+  }
+
+  [data-concept="journal"] .welcome-posts__excerpt,
+  [data-concept="journal"] .welcome-posts__footer {
+    grid-column: 1 / -1;
+  }
+}
+
+[data-concept="gallery"] {
+  max-width: 63rem;
+}
+
+[data-concept="gallery"] .welcome-posts__list {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(16rem, calc((100% - 2rem) / 3))), 1fr)
+  );
+  gap: 1rem;
+}
+
+[data-concept="gallery"] article {
+  width: 100%;
+  min-width: 0;
+  max-width: 19rem;
+}
+
+[data-concept="gallery"] .welcome-posts__card {
+  padding: 0.75rem;
+}
+
+[data-concept="gallery"] .welcome-posts__title {
+  font-size: 1.125rem;
+}
+
+[data-concept="gallery"] .welcome-posts__excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+[data-concept="gallery"] .welcome-posts__picture {
+  grid-row: 1;
+  aspect-ratio: 2 / 1;
+  object-position: center 35%;
+}
+
+[data-concept="gallery"] .welcome-posts__picture[data-kind="poster"] {
+  object-position: center;
+}
+
+[data-concept="notebook"] {
+  max-width: 44rem;
+}
+
+[data-concept="notebook"] .welcome-posts__card {
+  border-inline-start: 0.35rem solid var(--primary);
+  background: color-mix(in srgb, var(--surface) 93%, var(--primary));
+}
+
+[data-concept="notebook"] .welcome-posts__picture {
+  width: auto;
+  max-height: 14rem;
+  margin-block: 0.5rem;
+}
+
+[data-concept="notebook"] .welcome-posts__footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}

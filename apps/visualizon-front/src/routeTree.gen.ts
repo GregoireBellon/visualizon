@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AtChar123usernameChar125RouteImport } from './routes/@{$username}'
 import { Route as AtChar123usernameChar125IndexRouteImport } from './routes/@{$username}.index'
 import { Route as AtChar123usernameChar125EventsRouteImport } from './routes/@{$username}.events'
+import { Route as AtChar123usernameChar125PRouteImport } from './routes/@{$username}.p'
 import { Route as EventsUuidRouteImport } from './routes/events/$uuid'
 
 const IndexRoute = IndexRouteImport.update({
@@ -38,6 +39,12 @@ const AtChar123usernameChar125EventsRoute =
     path: '/events',
     getParentRoute: () => AtChar123usernameChar125Route,
   } as any)
+const AtChar123usernameChar125PRoute =
+  AtChar123usernameChar125PRouteImport.update({
+    id: '/p',
+    path: '/p',
+    getParentRoute: () => AtChar123usernameChar125Route,
+  } as any)
 const EventsUuidRoute = EventsUuidRouteImport.update({
   id: '/events/$uuid',
   path: '/events/$uuid',
@@ -48,12 +55,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/@{$username}': typeof AtChar123usernameChar125RouteWithChildren
   '/@{$username}/events': typeof AtChar123usernameChar125EventsRoute
+  '/@{$username}/p': typeof AtChar123usernameChar125PRoute
   '/events/$uuid': typeof EventsUuidRoute
   '/@{$username}/': typeof AtChar123usernameChar125IndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/@{$username}/events': typeof AtChar123usernameChar125EventsRoute
+  '/@{$username}/p': typeof AtChar123usernameChar125PRoute
   '/events/$uuid': typeof EventsUuidRoute
   '/@{$username}': typeof AtChar123usernameChar125IndexRoute
 }
@@ -62,6 +71,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/@{$username}': typeof AtChar123usernameChar125RouteWithChildren
   '/@{$username}/events': typeof AtChar123usernameChar125EventsRoute
+  '/@{$username}/p': typeof AtChar123usernameChar125PRoute
   '/events/$uuid': typeof EventsUuidRoute
   '/@{$username}/': typeof AtChar123usernameChar125IndexRoute
 }
@@ -71,15 +81,22 @@ export interface FileRouteTypes {
     | '/'
     | '/@{$username}'
     | '/@{$username}/events'
+    | '/@{$username}/p'
     | '/events/$uuid'
     | '/@{$username}/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/@{$username}/events' | '/events/$uuid' | '/@{$username}'
+  to:
+    | '/'
+    | '/@{$username}/events'
+    | '/@{$username}/p'
+    | '/events/$uuid'
+    | '/@{$username}'
   id:
     | '__root__'
     | '/'
     | '/@{$username}'
     | '/@{$username}/events'
+    | '/@{$username}/p'
     | '/events/$uuid'
     | '/@{$username}/'
   fileRoutesById: FileRoutesById
@@ -120,6 +137,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof AtChar123usernameChar125EventsRouteImport
       parentRoute: typeof AtChar123usernameChar125Route
     }
+    '/@{$username}/p': {
+      id: '/@{$username}/p'
+      path: '/p'
+      fullPath: '/@{$username}/p'
+      preLoaderRoute: typeof AtChar123usernameChar125PRouteImport
+      parentRoute: typeof AtChar123usernameChar125Route
+    }
     '/events/$uuid': {
       id: '/events/$uuid'
       path: '/events/$uuid'
@@ -132,12 +156,14 @@ declare module '@tanstack/solid-router' {
 
 interface AtChar123usernameChar125RouteChildren {
   AtChar123usernameChar125EventsRoute: typeof AtChar123usernameChar125EventsRoute
+  AtChar123usernameChar125PRoute: typeof AtChar123usernameChar125PRoute
   AtChar123usernameChar125IndexRoute: typeof AtChar123usernameChar125IndexRoute
 }
 
 const AtChar123usernameChar125RouteChildren: AtChar123usernameChar125RouteChildren =
   {
     AtChar123usernameChar125EventsRoute: AtChar123usernameChar125EventsRoute,
+    AtChar123usernameChar125PRoute: AtChar123usernameChar125PRoute,
     AtChar123usernameChar125IndexRoute: AtChar123usernameChar125IndexRoute,
   }
 

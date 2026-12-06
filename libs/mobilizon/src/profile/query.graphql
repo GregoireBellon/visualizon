@@ -25,7 +25,7 @@ query FetchProfileFull($username: String!, $before: DateTime!, $after: DateTime!
       total
       elements { ...EventShort }
     }
-    posts(limit: 10) {
+    posts(limit: 3) {
       total
       elements { ...PostShort }
     }
@@ -51,6 +51,15 @@ query FetchGroupEventPage(
     ) {
       total
       elements { ...EventShort }
+    }
+  }
+}
+
+query FetchGroupPostPage($username: String!, $page: Int!, $limit: Int!) {
+  group(preferredUsername: $username) {
+    posts(page: $page, limit: $limit) {
+      total
+      elements { ...PostShort }
     }
   }
 }
@@ -90,6 +99,7 @@ fragment EventShort on Event {
 fragment PostShort on Post {
   publishAt
   title
+  body
   id
   slug
   url

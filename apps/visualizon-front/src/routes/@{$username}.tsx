@@ -1,11 +1,14 @@
 import { mobilizonProfileHref, type GroupEventPeriod } from "@libs/mobilizon/profile";
-import { fetchPublicGroupEvents, fetchPublicProfile } from "@libs/mobilizon/profile/fetch";
+import { fetchPublicGroupPreviews, fetchPublicProfile } from "@libs/mobilizon/profile/fetch";
 import { createFileRoute, notFound, Outlet, useChildMatches } from "@tanstack/solid-router";
 import { createServerFn } from "@tanstack/solid-start";
 import { Show } from "solid-js";
-import { ProfileEventsSection } from "../components/pages/profile-events";
+import { ProfileArchiveSection } from "../components/pages/profile-archive";
+import { ProfileEventResults, ProfileEventsSection } from "../components/pages/profile-events";
+import { ProfilePostResults } from "../components/pages/profile-posts";
 import { PublicProfile } from "../components/pages/public-profile";
 import { eventCards } from "../lib/profile/event-cards";
+import { postCards } from "../lib/profile/post-cards";
 import { profileSearchSchema, profileUsernameSchema } from "../lib/validation/profile";
 
 const getPublicProfile = createServerFn({ method: "GET" })
@@ -15,17 +18,18 @@ const getPublicProfile = createServerFn({ method: "GET" })
     if (!profile) throw notFound();
 
     const now = Date.now();
-    const events =
+    const group =
       profile.type === "GROUP"
-        ? await fetchPublicGroupEvents(username, now).catch(() => null)
+        ? await fetchPublicGroupPreviews(username, now).catch(() => null)
         : null;
-    const previews = events && {
-      upcoming: eventCards(events.upcoming, now),
-      past: eventCards(events.past, now),
+    const previews = group && {
+      upcoming: eventCards(group.upcoming, now),
+      past: eventCards(group.past, now),
     };
     const defaultPeriod: GroupEventPeriod =
       !previews?.upcoming.length && previews?.past.length ? "past" : "upcoming";
-    return { profile, now, previews, defaultPeriod };
+    const postPreview = group ? postCards(group.posts) : undefined;
+    return { profile, now, previews, defaultPeriod, postPreview };
   });
 
 export const Route = createFileRoute("/@{$username}")({
@@ -39,20 +43,37 @@ function ProfileRoute() {
   const data = Route.useLoaderData();
   const params = Route.useParams();
   const search = Route.useSearch();
-  const archive = useChildMatches({
-    select: (matches) => matches.some((match) => match.routeId === "/@{$username}/events"),
-  });
+  const activeChild = useChildMatches({ select: (matches) => matches[0]?.routeId });
+  const eventsArchive = () => activeChild() === "/@{$username}/events";
+  const postsArchive = () => activeChild() === "/@{$username}/p";
+  const period = () => search().period ?? (eventsArchive() ? "upcoming" : data().defaultPeriod);
 
   return (
     <PublicProfile profile={data().profile} sourceHref={mobilizonProfileHref(params().username)}>
       <Show when={data().profile.type === "GROUP"} fallback={<Outlet />}>
-        <ProfileEventsSection
-          username={params().username}
-          archive={archive()}
-          period={search().period ?? (archive() ? "upcoming" : data().defaultPeriod)}
-        >
-          <Outlet />
-        </ProfileEventsSection>
+        <Show when={!postsArchive()}>
+          <ProfileEventsSection
+            username={params().username}
+            archive={eventsArchive()}
+            period={period()}
+          >
+            {eventsArchive() ? (
+              <Outlet />
+            ) : (
+              <ProfileEventResults events={data().previews?.[period()]} period={period()} />
+            )}
+          </ProfileEventsSection>
+        </Show>
+        <Show when={!eventsArchive() && (postsArchive() || data().postPreview?.length !== 0)}>
+          <ProfileArchiveSection
+            section="posts"
+            username={params().username}
+            archive={postsArchive()}
+            period={period()}
+          >
+            {postsArchive() ? <Outlet /> : <ProfilePostResults posts={data().postPreview} />}
+          </ProfileArchiveSection>
+        </Show>
       </Show>
     </PublicProfile>
   );

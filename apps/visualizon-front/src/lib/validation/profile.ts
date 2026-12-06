@@ -18,3 +18,8 @@ export const profileEventPageInputSchema = z.object({
   // The past-events query also uses the millisecond immediately before the cutoff.
   now: z.int().check(z.gte(1 - maxDateMs), z.lte(maxDateMs)),
 });
+
+export const profilePostPageInputSchema = z.object({
+  username: profileUsernameSchema,
+  page: pageNumberSchema,
+});

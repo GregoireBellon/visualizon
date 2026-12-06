@@ -29,3 +29,18 @@ export function cleanRichText(html: string) {
     allowedSchemes: ["http", "https", "mailto", "tel"],
   });
 }
+
+export function plainText(html: string) {
+  const escapedCharacters = { amp: "&", lt: "<", gt: ">" };
+  return sanitizeHtml(html, {
+    allowedTags: ["p", "br", "div", "li", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "pre"],
+    allowedAttributes: {},
+  })
+    .replace(/<[^>]+>/g, " ")
+    .replace(
+      /&(amp|lt|gt);/g,
+      (_, entity: keyof typeof escapedCharacters) => escapedCharacters[entity],
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+}

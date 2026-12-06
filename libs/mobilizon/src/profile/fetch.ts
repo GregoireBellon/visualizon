@@ -1,6 +1,10 @@
 import { Group, Link, Object as ActivityObject, Person, type Image } from "@fedify/vocab";
 import { apolloClient } from "../apollo";
-import { FetchGroupEventPageDocument, FetchProfileFullDocument } from "../generated/operations";
+import {
+  FetchGroupEventPageDocument,
+  FetchGroupPostPageDocument,
+  FetchProfileFullDocument,
+} from "../generated/operations";
 import { mobilizonProfileHref, type GroupEventPeriod, type ProfileData } from "./profile";
 
 function profilePicture(image: Image | null): ProfileData["avatar"] {
@@ -42,7 +46,7 @@ export async function fetchPublicProfile(username: string): Promise<ProfileData 
   };
 }
 
-export async function fetchPublicGroupEvents(username: string, now: number) {
+export async function fetchPublicGroupPreviews(username: string, now: number) {
   const { data } = await apolloClient.query({
     query: FetchProfileFullDocument,
     variables: {
@@ -57,6 +61,21 @@ export async function fetchPublicGroupEvents(username: string, now: number) {
   return {
     upcoming: data?.group?.upcomingEvents?.elements ?? [],
     past: data?.group?.pastEvents?.elements ?? [],
+    posts: data?.group?.posts?.elements ?? [],
+  };
+}
+
+export async function fetchPublicGroupPostPage(username: string, page: number) {
+  const limit = 12;
+  const { data } = await apolloClient.query({
+    query: FetchGroupPostPageDocument,
+    variables: { username, page, limit },
+    context: { fetchOptions: { signal: AbortSignal.timeout(2500) } },
+  });
+  const posts = data?.group?.posts;
+  return {
+    posts: posts?.elements ?? [],
+    hasNext: page * limit < (posts?.total ?? 0),
   };
 }
 

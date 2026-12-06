@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cleanRichText } from "../src/lib/content.ts";
+import { cleanRichText, plainText } from "../src/lib/content.ts";
 
 test("rich text keeps authored formatting and destinations without active markup", () => {
   const html = cleanRichText(
@@ -12,4 +12,11 @@ test("rich text keeps authored formatting and destinations without active markup
   assert.ok(!html.includes("script"));
   assert.ok(!html.includes("onclick"));
   assert.ok(!html.includes("javascript:"));
+});
+
+test("post excerpts preserve word boundaries and entities without HTML markup", () => {
+  const text = plainText(
+    '<p>Jardin&nbsp;&amp; <strong>musique</strong></p><p><a href="https://example.org">Infos</a><br>À bientôt &lt;3</p><script>drop()</script>',
+  );
+  assert.equal(text, "Jardin & musique Infos À bientôt <3");
 });
